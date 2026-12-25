@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e120c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Popeye Pinball</title>
+  <link rel="icon" type="image/png" href="./assets/icons/favicon.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Yükleme: kapak siyah-beyazdan soldan sağa renklenir -->
+  <div id="loading">
+    <canvas id="coverGray"></canvas>
+    <canvas id="coverColor"></canvas>
+    <div id="loadText" data-i18n="loading">Loading…</div>
+  </div>
+
+  <!-- Ana menü: arkada seçili masa vitrin modunda -->
+  <div id="menu" class="hidden">
+    <canvas id="logoCv"></canvas>
+    <div id="selBox">
+      <button class="ico arrow" id="selPrev"></button>
+      <div id="selInfo">
+        <div id="selName"></div>
+        <div id="selDesc"></div>
+        <div id="selBest"></div>
+        <div id="selDots"></div>
+      </div>
+      <button class="ico arrow" id="selNext"></button>
+    </div>
+    <div id="menuMain">
+      <button class="btn big" id="btnPlay" data-i18n="play"></button>
+      <div id="lockBox" class="hidden">
+        <p id="lockText"></p>
+        <button class="btn ad" id="btnUnlock"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z" fill="#fff"/></svg><span data-i18n="unlockAd"></span><small data-i18n="adLong"></small></button>
+      </div>
+      <p id="keysHint"></p>
+    </div>
+    <div class="corner">
+      <button class="ico web-only" id="btnFsMenu"></button>
+      <button class="ico" id="btnSoundMenu"></button>
+      <button class="ico" id="btnVib"></button>
+      <button class="ico" id="btnLang"></button>
+      <button class="ico" id="btnHelp"></button>
+    </div>
+    <div id="credit"></div>
+  </div>
+
+  <!-- Oyun içi gösterge -->
+  <div id="hud" class="hidden">
+    <div id="hudBall"></div>
+    <div class="hud-mid">
+      <div id="hudScore">0</div>
+      <div id="hudBest"></div>
+    </div>
+    <div class="hud-right">
+      <button class="ico glow" id="btnBoost"></button>
+      <button class="ico web-only" id="btnFs"></button>
+      <button class="ico" id="btnSound"></button>
+      <button class="ico" id="btnPause"></button>
+    </div>
+    <div id="hudChips"></div>
+  </div>
+
+  <!-- Dokunmatik: sol yarı sol palet, sağ yarı sağ palet (bilgisayarda da görünür) -->
+  <div id="touch" class="hidden">
+    <div id="zoneL" class="zone"></div>
+    <div id="zoneR" class="zone"></div>
+    <button id="flipL" class="flipbtn"><svg viewBox="0 0 24 24"><path d="M16 5l-8 7 8 7z"/></svg></button>
+    <button id="flipR" class="flipbtn"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7z"/></svg></button>
+    <button id="plungeBtn"></button>
+    <button id="nudgeBtn"></button>
+  </div>
+
+  <div id="bonus" class="hidden"><div id="bonusTitle"></div><div id="bonusVal">0</div><div id="bonusX"></div></div>
+  <div id="banner" class="hidden"></div>
+  <div id="toasts"></div>
+  <div id="modal" class="hidden"><div id="panel" class="panel"></div></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
